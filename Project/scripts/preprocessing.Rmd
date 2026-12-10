@@ -1,0 +1,31 @@
+---
+title: "Preprocessing"
+author: "Anniken Størdal"
+date: "`r Sys.Date()`"
+output: html_document
+---
+## First steps
+The purpose of this step is to install and load packages which are needed in order to preprocess the data, to make it ready for the subsequent analysis. 
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+install.packages("readr")
+library(readr)
+```
+
+## Importing and preparing dataset
+In this step, the data sets are imported and stored in variables. Here we only want to select the columns which we need. Following this, we create a new data file. One column is renamed to facilitate easier merge of the two files. This new column will be saved as a .csv file. 
+
+```{r}
+file1 <- read_csv('../data/gloseproeve_raw.csv')
+file2 <- read_csv('../data/gloseproeve_conditions.csv')
+
+variables <- c("Correct Answers", "Player", "Answer", "Correct", "Answer Time (seconds)")
+newfile1 <- file1[variables]
+colnames(newfile1)[which(names(newfile1) == "Correct Answers")] <- "item"
+colnames(newfile1)[which(names(newfile1) == "Answer Time (seconds)")] <- "answertime"
+
+newdataset = merge(newfile1, file2)
+
+write.csv(newdataset, "../data/ny_dataset.csv", row.names = FALSE)
+```

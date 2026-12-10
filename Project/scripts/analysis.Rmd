@@ -1,0 +1,209 @@
+---
+title: "Exam SPRÅK8887: Analysis of data material"
+author: "Anniken Størdal"
+date: "`r Sys.Date()`"
+output: html_document
+---
+# Introduction 
+The purpose of this assignment is to use R, specifically through the use of RStudio, to process and analyse linguistic data. The data set used in this assignment originates from *Kahoot!*, an online quiz game in which participants are rewarded for answering questions both correctly and quickly. Participants only have one opportunity to answer each question, and faster correct responses are rewarded with more points. I have opted not to include points as part of the analysis because this is a game element with little interest beyond the response time of each player. The data set was collected from a *Kahoot!* quiz focusing on sign language. Further details about the data set will be provided throughout the assignment as they become relevant. 
+
+The analysis will be guided by the following hypothesis:
+
+**If a participant knows the answer to a question, they will respond more quickly than when they do not know the answer.**
+
+Following this brief introduction, the first step is to establish the necessary R environment and prepare it for the subsequent analysis. The data set is then imported and explored to gain an overview of its structure, variables, and characteristics. This exploration provides a foundation for the statistical analysis and helps identify potential issues that may need to be addressed. The analysis consists of a linear mixed-effects regression model and two graphical visualisations (a boxplot and a line graph). Finally, the assignment concludes with a brief discussion of the findings in relation to the hypothesis, including relevant limitations.
+
+# Initial set-up
+The first step is to load all the packages needed for this analysis. Any packages that are not already in your library is installed through 
+`install.packages("")`. T
+ 
+```{r setup, warning=FALSE}
+library(readr)
+library(dplyr)
+library(ggplot2)
+library(lme4)
+library(lmerTest)
+library(DataExplorer)
+```
+
+# Importing the data
+Following the initial setup, the next step is to import the data set prepared during pre-processing. This data set should already be saved in the appropriate folder. When importing the data, it is useful to specify the locale, as the dataset contains Norwegian characters, including *æ*, *ø*, and *å*. Without the appropriate character encoding, these characters may not be interpreted correctly, potentially causing problems during later stages of the analysis. Specifying the locale when importing the data set can therefore help avoid such issues.
+
+This data set is named df. After this data set is imported, we want R to print a summary. If this does not run properly, the first step I would take is to check that there is a .csv-file in the data folder of the project named ny_dataset.csv, if this file is missing, the preprocessing script needs to be run. 
+```{r, warning=FALSE}
+df <- read_csv('../data/ny_dataset.csv', locale = locale(encoding = "ISO-8859-1"))
+
+summary(df)
+```
+The summary here provides information about what each column contains, four of the columns contains character variables, while the remaining columns contain numerical items. There are 1150 rows in the data set. The column "Correct" only contains the numbers 1 and 0, where 1 is correct answers, and 0 is incorrect answers. The column "answertime" is the the time the participant (here, "player") spent providing an answer to the question. With this information, it is possible to gain insight into possible restrictions for the forthcoming analysis. Notably, we only have two columns containing numerical data, which limits the type of analyses that can be useful for the data. 
+
+# Exploring the data
+
+The initial exploration of the data set begins by identifying any missing values. Given the design of *Kahoot!*, missing data are expected. Each question has a predefined time limit within which participants must submit their answers. If a participant fails to respond before the time limit expires, no answer is recorded. Therefore, missing values may represent questions that participants did not answer within the allotted time, rather than errors in data collection.
+
+```{r}
+colSums(is.na(df))
+
+```
+There are 25 rows of missing data. With the information available to us, we can assume that this is because there are 25 instances in which the player did not provide an answer in time. It is not exclusively the presence of missing data that is interesting at this stage, we also want to see what these 25 rows of missing data contain. The code chunk below creates a tibble containing these rows with missing data. 
+
+```{r, warning=FALSE}
+df %>%
+  filter(if_any(everything(), is.na)) %>%
+  slice_head(n = 25)
+```
+
+Looking through the tibble, we can see that some player IDs are repeated. The code below us creates a tibble showing, in descending order, which participants had the most missing data. 20 out of the 25 N/As are found in the data of two of the 23 players; the majority provided an answer on every question in the game. 
+
+```{r, warning=FALSE}
+df %>%
+  group_by(Player) %>%
+  summarise(
+    n_rows = n(),
+    n_missing = sum(is.na(across(everything())))
+  ) %>%
+  arrange(desc(n_missing))
+```
+
+It is not only missing data that is interesting at this step, the chunk below provides us with the percentage of correct answers per players. If this script is knitted in R, only the first few players will be included in the tibble, only showing the participants with the highest percentage of correct answers. The players with the most missing answers are, unsurprisingly, the players with the lowest percentage correct answers. The final page of the tibble reveals that one player, SmoothJaguar, had 8 incorrect answers, but we know from the earlier tibbles that none of these incorrect answers are null answers. LegendPuffin, who had 9 null answers, have no additional incorrect responses. MysteryBee, on the other hand, does, only 66% of this player's answers are correct. 
+
+```{r, warning=FALSE}
+df %>%
+  group_by(Player) %>%
+  summarise(
+    n_answers = n(),
+    n_correct = sum(Correct == 1, na.rm = TRUE),
+    pct_correct = 100 * mean(Correct, na.rm = TRUE)
+  ) %>%
+  arrange(desc(pct_correct))
+```
+
+We can also look at which questions are answered incorrectly. Item refers to what the correct answer is, and from the tibble below we can see that 11 out of 23 answers for the word *grå* (Eng. *grey*) are incorrect. But this does not contain all the information which could be interesting when looking at the correct answers (in the "item" column). Therefore, below, "type" is included. 
+```{r, warning=FALSE}
+df %>%
+  group_by(item) %>%
+  summarise(
+    n_answers = n(),
+    n_incorrect = sum(Correct == 0, na.rm = TRUE)
+  ) %>%
+  arrange(desc(n_incorrect))
+```
+```{r, warning=FALSE}
+df %>%
+  group_by(item,type) %>%
+  summarise(
+    n_incorrect = sum(Correct == 0, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  arrange(desc(n_incorrect))
+
+```
+This show us that the correct answers which have signs based on the form of the word often yielded incorrect responses from the players. But, with the data and information at hand, it is not possible to explain why this might be the case. 
+
+### Data exploration using "Data Explorer". 
+In this script, the data exploration also includes `create_report()`, to use this you need to have installed `"Data Explorer"`. This creates an HTML document which provides an overview of the data. 
+
+```{r} 
+# This chunk can be skipped. 
+create_report(df)
+```
+
+# Data analysis
+
+The data analysis consists of three parts, the first part is to do a linear regression, while the remaining two parts provide plots/graphs illustrating the data to aid us in understanding the variation in the data better. 
+
+## Linear regression
+
+A linear mixed-effects regression was conducted to investigate the relationship between response accuracy and response time. Linear regression was chosen because response time is a continuous variable, and the aim was to examine whether response times differed between correct and incorrect answers. A mixed-effects model was used to account for any differences between participants (players) and target words (items). Although the hypothesis focuses on response time and correctness, the data exploration showed that there is a difference between the participants, and therefore I have included participants as this difference is something that should be considered. Some participants may generally respond faster than others, and some words might be more difficult and therefore it may take longer to answer. Furthermore, each participant responded to multiple words, and each word was presented to multiple participants, meaning that the observations were not entirely independent. Therefore, participants and items were included as random intercepts, while answer correctness was included as a fixed effect.
+
+The analysis included 1,150 observations from 23 participants and 50 target words. The results revealed a statistically significant association between answer correctness and response time (β = −2.46, SE = 0.16, t(1135.63) = −15.22, p < .001). Correct answers were associated with response times approximately 2.46 seconds shorter than incorrect answers, even after accounting for differences between participants and items. The model also revealed variability in baseline response times between participants (SD = 0.65) and items (SD = 0.48), indicating that both contributed to variation in response times.
+```{r, warning=FALSE}
+linear_regression <- lmer(
+  answertime ~ Correct + (1 | Player) + (1 | item),
+  data = df
+)
+
+summary(linear_regression)
+```
+
+## Boxplot
+
+Although the results of the linear mixed-effects regression indicate a strong association between response accuracy and response time, it is also useful to explore the data visually. The code below creates a box plot showing the distribution of response times for correct and incorrect answers. Individual observations are represented by dots and triangles, distinguishing between signs based on form and those based on meaning.
+
+The two colours selected for the plot are dark blue and orange. These are complementary colours that provide a clear contrast and are generally distinguishable for people with common forms of colour vision deficiency. A darker shade of blue was chosen to make the colours easier to distinguish, particularly when the plot is viewed in greyscale. In addition to using widely different colours, I have chosen to represent the two categories using different shapes. By default, the code below would display both as dots, but using both dots and triangles makes it easier to distinguish between the two types of signs without relying only on colour.
+
+```{r}
+
+ggplot(df, aes(x = factor(Correct), y = answertime)) + 
+  geom_boxplot() +
+  geom_jitter(
+    aes(
+      colour = type,
+      shape = type
+    ),
+    width = 0.15,
+    alpha = 0.3
+  ) +
+  scale_x_discrete(
+    labels = c("0" = "Incorrect", "1" = "Correct")
+  ) +
+  scale_colour_manual(
+    values = c("form" = "darkblue", "meaning" = "orange")
+  ) +
+  scale_shape_manual(
+    values = c("form" = 16, "meaning" = 17)
+  ) +
+  labs(
+    title = "Response Time by Answer Correctness",
+    x = "Answer correctness",
+    y = "Response time",
+    colour = "type"
+  ) +
+  theme_minimal()
+
+```
+
+The box plot illustrates that the participants spent less time answering the questions when their response was correct, while the time they spent answering is more varied when they provided an incorrect answer. There is more spread between the dots and triangles for the incorrect answers, indicating that the participants might have spent more time thinking before answering because they did not know or was not sure about their answer. This plot also shows that the majority of the answers were correct. The individual observations for the incorrect answers show that most of these are signs based on form rather than meaning, similar to what was seen at the data exploration stage. 
+
+## Clean interaction line graph
+
+The line graph that is created by the code below is another way to viusalise the answer time together with whether it is correct or incorrect, and it also includes form and meaning. This graph shows that the response time was higher on average when the participants answered incorrectly on words which sign is meaning-based rather than form-based. This line graph does not reveal any information that is new at this stage of the analysis, but it clearly illustrates how different the response time is. Note that the graph starts at around 3, not at 0, but the difference between the two lines appears to be between 2.5 (for words based on form) and 3.5 (for words based on meaning).
+
+```{r,warning=FALSE}
+# summarize the data down to just 4 clear data points (averages)
+summary_data <- df %>%
+  group_by(type, Correct) %>%
+  summarize(Avg_Time = mean(answertime, na.rm = TRUE), .groups = "drop")
+
+summary_data$Correct <- factor(
+  summary_data$Correct,
+  levels = c(0, 1),
+  labels = c("Incorrect", "Correct")
+)
+
+# plot as a clean interaction line graph
+ggplot(summary_data, aes(x = type, y = Avg_Time, 
+                         color = Correct, group = Correct)) +
+  geom_line(linewidth = 1.2) +
+  geom_point(size = 4) +
+  theme_minimal(base_size = 14) +
+  scale_color_manual(
+    values = c("orange", "darkblue")
+  ) +
+  labs(
+    title = "Overall Answer Time by Condition and Accuracy",
+    x = "Condition",
+    y = "Average Answer Time",
+    color = "Accuracy"
+  )
+```
+
+
+# Discussion and final remarks
+Before discussing the findings, I want to revisit the hypothesis I presented in the introduction, namely that participants respond more quickly when they know the correct answer. However, here I want to acknowledge an important limitation. The hypothesis assumes that correct responses reflect participants' knowledge rather than successful guesses. The available data do not allow for a distinction between these possibilities, nor is it possible to determine whether certain correct responses were more likely to result from guessing than others. It is perfectly possible that some of the participants in the quiz are excellent at guessing, or incredibly lucky. This limitation should therefore be considered when interpreting the findings.
+
+With this caveat in mind, the statistical analysis and visualisations indicate a significant association between response accuracy and response time. Participants generally responded more quickly when providing correct answers, whereas incorrect answers were associated with longer response times, some questions even received no response. As the data exploration revealed, two of the participants had around 10 missing answers each, and one of these had incorrect answers in addition to the missing answers. The findings here appear to support the hypothesis, but they do not necessarily demonstrate that participants responded more quickly because they knew the answers. Response accuracy cannot be treated as a direct measure of knowledge, and other factors may have influenced response times. Consequently, while the findings are consistent with the hypothesis, they do not provide sufficient evidence to confirm it conclusively. Rather, the results suggest that, within the present data set, correct responses were generally produced more quickly than incorrect responses.
+
+# Acknowledgements
+The data which is used in this analysis is provided by Benjamin Anible.
+
