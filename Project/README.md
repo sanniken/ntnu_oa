@@ -24,7 +24,7 @@ In this script, the raw data files are combined and only the data deemed relevan
 This is the script you are going to use, this is the script containing the analysis. 
 This script relies on the file created in the "preprocessing"-script. 
 
-Running this script will generate a HTML-document in addition to the analysis of the data, 
+Running this script will generate an HTML-document in addition to the analysis of the data, 
 this is because of one of the code chunks in the data exploration part. This is not necessary for the present analysis, 
 but included as a future reference in case this could be relevant for forthcoming projects. 
 This chunk contains the comment "# This chunk can be skipped". 
