@@ -15,7 +15,7 @@ Following this brief introduction, the first step is to establish the necessary 
 
 # Initial set-up
 The first step is to load all the packages needed for this analysis. Any packages that are not already in your library is installed through 
-`install.packages("")`. T
+`install.packages("")`.
  
 ```{r setup, warning=FALSE}
 library(readr)
