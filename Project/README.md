@@ -4,23 +4,18 @@ The purpose of this project is to analyse data collected through a quiz game.
 
 The analysis focuses on the relationship between answer correctness and response time, investigating whether participants spend more or less time answering depending on whether their answers are correct or incorrect.
 
-The data also includes two conditions, form and meaning, which are considered in the exploration of the data.
-
-The analysis includes both exploratory data analysis and statistical modelling. A linear mixed-effects regression is used to investigate the relationship between answer correctness and response time, while accounting for differences between participants and target words.
-
 # Folder structure
 
 Do not change the structure of the folders, as this could cause the scripts to not run as intended.
-
 Everything is stored within a folder named Project.
 
 This folder contains three folders: data, figures, and scripts. 
 
 In data, the raw data files are stored together with the processed files used in the analysis.
-
 The raw data files are only used for preprocessing.
 
-In addition, there is a file in the data folder containing the data from all the raw files, combined into one dataset.
+In addition, there is a file in the data folder containing the data from all the raw files, combined into one data set.
+
 
 The scripts folder contains two R Markdown scripts, one named analysis.Rmd, which is the main script, and one named preprocessing.Rmd.
 
@@ -45,14 +40,13 @@ The script relies on the file created in preprocessing.Rmd, which is already ava
 The analysis begins with an introduction to the research question and hypotheses, followed by a description and exploration of the dataset.
 
 The data exploration includes investigating:
-
-Missing values and their distribution across participants and items.
-The distribution of correct and incorrect responses.
-The percentage of correct responses per participant.
-The distribution of incorrect responses across target words.
-Differences in response time between correct and incorrect answers.
-Differences in response time across the two conditions, form and meaning.
-Potential outliers in response time.
+- Missing values and their distribution across participants and items.
+- The distribution of correct and incorrect responses.
+- The percentage of correct responses per participant.
+- The distribution of incorrect responses across target words.
+- Differences in response time between correct and incorrect answers.
+- Differences in response time across the two conditions, form and meaning.
+- Potential outliers in response time.
 
 Following the exploration of the data, a linear mixed-effects regression is performed to investigate the relationship between answer correctness and response time.
 
@@ -60,15 +54,14 @@ This analysis accounts for differences between participants and target words, as
 
 The script also includes an interpretation of the results in relation to the research question.
 
-Running this script will generate an additional HTML document containing an overview of the dataset. This is because of one of the code chunks in the data exploration section, which uses the DataExplorer package.
-
-This document is not necessary for the present analysis but is included as a future reference in case it could be relevant for forthcoming projects.
-
+**Note: Running this script will generate an additional HTML document containing an overview of the dataset. This is because of one of the code chunks in the data exploration section, which uses the DataExplorer package.**
+- This document is not necessary for the present analysis but is included as a future reference in case it could be relevant for forthcoming projects.
 The chunk responsible for generating this document contains the comment # This chunk can be skipped.
 
 ## Figures
 
-The figures folder is intended for storing figures generated during the analysis.
+The figures folder is intended for storing figures generated during the analysis. 
+This folder is already populated with two .png-files showing the plots created using the script.
 
 These figures are primarily used to visualise the distribution of the data and investigate possible relationships between variables.
 
@@ -78,20 +71,19 @@ The analysis and preprocessing scripts rely on several R packages.
 
 The packages discussed and used throughout the project include:
 
-Package	Function
-readr	Importing data files.
-dplyr	Manipulating, filtering, and summarising data.
-ggplot2	Creating figures and visualising the data.
-lme4	Performing linear mixed-effects regression.
-lmerTest	Providing statistical tests for mixed-effects models.
-DataExplorer	Exploring the dataset and generating an HTML report.
-knitr	Generating documents from R Markdown scripts.
+| Package | Function |
+|---|---|
+| `readr` | Importing data files. |
+| `dplyr` | Manipulating, filtering, and summarising data. |
+| `ggplot2` | Creating figures and visualising the data. |
+| `lme4` | Performing linear mixed-effects regression. |
+| `lmerTest` | Providing statistical tests for mixed-effects models. |
+| `DataExplorer` | Exploring the dataset and generating an HTML report. |
+| `knitr` | Generating documents from R Markdown scripts. |
 
-The required packages can be installed using install.packages().
+The required packages can be installed using `install.packages()`.
 
-The packages are loaded in the scripts using library().
-
-Note: The packages listed above are based on the code we've discussed. The final list should include all packages actually used in your scripts.
+The packages are loaded in the scripts using `library()`.
 
 # The material
 The data material is provided by Benjamin Anible. 
