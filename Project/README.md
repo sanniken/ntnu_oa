@@ -102,7 +102,7 @@ Not all participants necessarily answered all items, as the game involves a limi
 
 ## Description of variables in the data
 
-The raw data files contain the following columns: 
+The raw data file named gloseproeve_raw contains the following columns: 
 | Column | Description |
 |---|---|
 | Question number | The number of the question in the quiz, ranging from 1 to 50. |
@@ -121,7 +121,28 @@ The raw data files contain the following columns:
 | Answer time (percent) | The time spent answering, expressed as a percentage of the available time. |
 | Answer time (seconds) | The time spent answering, measured in seconds. |
 
+The raw data file named gloseproeve_conditions contain the following columns: 
+| Column | Description |
+|---|---|
+| `item` | The target word, which is the correct answer to the question. The word is associated with the sign presented to the participants. |
+| `type` | The condition of the sign. `form` indicates that the sign is based on the form of the word, while `meaning` indicates that the sign is based on the meaning of the word. |
+*This file is used during preprocessing to assign each target word to its corresponding condition. The information is then included in the processed dataset used for analysis.* 
+
+The file used for the analysis, ny_dataset.csv contains the following: 
+| Column | Description |
+|---|---|
+| `item` | The target word, which is the correct answer to the question. The word is associated with the sign presented to the participants. |
+| `Player` | The participant ID. |
+| `Answer` | The answer provided by the participant. |
+| `Correct` | Indicates whether the participant answered correctly. 1 = correct, 0 = incorrect. |
+| `answertime` | The time spent answering the question, measured in seconds. |
+| `type` | The condition of the sign. `form` indicates that the sign is based on the form of the word, while `meaning` indicates that the sign is based on the meaning of the word. |
+
 Missing values are represented by NA where applicable.
+
+Note also: The data folder also contains an additional file in which the raw data and the conditions have been combined.
+
+This file is not used in either the preprocessing or the analysis scripts, but is included as an additional reference. This file is called fulldataset.csv. 
 
 # Reproducing the analysis
 
@@ -134,4 +155,4 @@ Run the script or knit the document to generate the analysis report.
 
 It is not necessary to run preprocessing.Rmd before running the analysis, as the processed dataset is already available.
 
-If the preprocessing needs to be repeated, the script can be run separately.
+**If the preprocessing needs to be repeated, the script can be run separately.**
