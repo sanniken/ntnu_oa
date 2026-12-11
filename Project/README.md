@@ -1,7 +1,7 @@
 ---
 title: 'Exam SPRÅK8887: Analysis of data material'
 author: "Anniken Størdal"
-date: "`11/12/2026"
+date: "11/12/2026"
 topic: The relationship between response accuracy and response time in a language-based task.
 
 ---
