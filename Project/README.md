@@ -126,6 +126,7 @@ The raw data file named gloseproeve_conditions contain the following columns:
 |---|---|
 | `item` | The target word, which is the correct answer to the question. The word is associated with the sign presented to the participants. |
 | `type` | The condition of the sign. `form` indicates that the sign is based on the form of the word, while `meaning` indicates that the sign is based on the meaning of the word. |
+
 *This file is used during preprocessing to assign each target word to its corresponding condition. The information is then included in the processed dataset used for analysis.* 
 
 The file used for the analysis, ny_dataset.csv contains the following: 
