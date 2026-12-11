@@ -112,41 +112,41 @@ Not all participants necessarily answered all items, as the game involves a limi
 The raw data file named gloseproeve_raw contains the following columns: 
 | Column | Description |
 |---|---|
-| Question number | The number of the question in the quiz, ranging from 1 to 50. |
-| Question | The question presented to the participants. |
-| Answer 1 | The first possible answer. |
-| Answer 2 | The second possible answer. |
-| Answer 3 | The third possible answer. |
-| Answer 4 | The fourth possible answer. |
-| Correct answer | The correct answer to the question. |
-| Time allotted to answer | The time available to answer the question, measured in seconds. This was 20 seconds for all questions. |
-| Player | The participant ID. |
-| Correct | Indicates whether the participant answered correctly. 1 = correct, 0 = incorrect. |
-| Incorrect | Indicates whether the participant answered incorrectly. 1 = incorrect, 0 = correct. |
-| Score | The number of points awarded for the answer. |
-| Current total | The participant's accumulated points at that point in the quiz. |
-| Answer time (percent) | The time spent answering, expressed as a percentage of the available time. |
-| Answer time (seconds) | The time spent answering, measured in seconds. |
+| Question number | The number of the question in the quiz, ranging from 1 to 50. This is not numerical, as it is formatted with text and number. Character variable. |
+| Question | The question presented to the participants. Character variable. |
+| Answer 1 | The first possible answer. Character variable. |
+| Answer 2 | The second possible answer. Character variable. |
+| Answer 3 | The third possible answer. Character variable. |
+| Answer 4 | The fourth possible answer. Character variable. |
+| Correct answer | The correct answer to the question. Character variable. |
+| Time allotted to answer | The time available to answer the question, measured in seconds. This was 20 seconds for all questions. Numerical variable. |
+| Player | The participant ID. Character variable. |
+| Correct | Indicates whether the participant answered correctly. 1 = correct, 0 = incorrect. Numerical variable. |
+| Incorrect | Indicates whether the participant answered incorrectly. 1 = incorrect, 0 = correct. Numerical variable. |
+| Score | The number of points awarded for the answer. Numerical variable. |
+| Current total | The participant's accumulated points at that point in the quiz. Numerical variable. |
+| Answer time (percent) | The time spent answering, expressed as a percentage of the available time. Character variable. |
+| Answer time (seconds) | The time spent answering, measured in seconds. Numerical variable. |
 
 The raw data file named gloseproeve_conditions contain the following columns: 
 | Column | Description |
 |---|---|
-| `item` | The target word, which is the correct answer to the question. The word is associated with the sign presented to the participants. |
-| `type` | The condition of the sign. `form` indicates that the sign is based on the form of the word, while `meaning` indicates that the sign is based on the meaning of the word. |
+| `item` | The target word, which is the correct answer to the question. The word is associated with the sign presented to the participants. Character variable. |
+| `type` | The condition of the sign. `form` indicates that the sign is based on the form of the word, while `meaning` indicates that the sign is based on the meaning of the word. Character variable. |
 
 *This file is used during preprocessing to assign each target word to its corresponding condition. The information is then included in the processed dataset used for analysis.* 
 
 The file used for the analysis, ny_dataset.csv contains the following: 
 | Column | Description |
 |---|---|
-| `item` | The target word, which is the correct answer to the question. The word is associated with the sign presented to the participants. |
-| `Player` | The participant ID. |
-| `Answer` | The answer provided by the participant. |
-| `Correct` | Indicates whether the participant answered correctly. 1 = correct, 0 = incorrect. |
-| `answertime` | The time spent answering the question, measured in seconds. |
-| `type` | The condition of the sign. `form` indicates that the sign is based on the form of the word, while `meaning` indicates that the sign is based on the meaning of the word. |
+| `item` | The target word, which is the correct answer to the question. The word is associated with the sign presented to the participants. Character variable. |
+| `Player` | The participant ID. Character variable. |
+| `Answer` | The answer provided by the participant. Character variable. |
+| `Correct` | Indicates whether the participant answered correctly. 1 = correct, 0 = incorrect. Numerical variable. |
+| `answertime` | The time spent answering the question, measured in seconds. Numerical variable. |
+| `type` | The condition of the sign. `form` indicates that the sign is based on the form of the word, while `meaning` indicates that the sign is based on the meaning of the word. Character variable. |
 
-Missing values are represented by NA where applicable.
+*Missing values are represented by NA where applicable.*
 
 Note also: The data folder also contains an additional file in which the raw data and the conditions have been combined.
 
