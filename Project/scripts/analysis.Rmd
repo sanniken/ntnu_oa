@@ -1,8 +1,11 @@
 ---
-title: "Exam SPRÅK8887: Analysis of data material"
+title: 'Exam SPRÅK8887: Analysis of data material'
 author: "Anniken Størdal"
 date: "`r Sys.Date()`"
-output: html_document
+output:
+  word_document: default
+  html_document: default
+  pdf_document: default
 ---
 # Introduction 
 The purpose of this assignment is to use R, specifically through the use of RStudio, to process and analyse linguistic data. The data set used in this assignment originates from *Kahoot!*, an online quiz game in which participants are rewarded for answering questions both correctly and quickly. Participants only have one opportunity to answer each question, and faster correct responses are rewarded with more points. I have opted not to include points as part of the analysis because this is a game element with little interest beyond the response time of each player. The data set was collected from a *Kahoot!* quiz focusing on sign language. Further details about the data set will be provided throughout the assignment as they become relevant. The analysis of this project will be guided by an overarching research question, and thus, the forthcoming analysis has both exploratory and confirmatory components. The overarching research question which will guide the analysis is as follows: How does answer time differ between correct and incorrect responses? In addition to this research question, I have the hypotheses listed below. H₀ represents the null hypothesis, while H₁ and H₂ are alternate hypotheses. 
@@ -133,7 +136,7 @@ Although the results of the linear mixed-effects regression indicate a strong as
 
 The two colours selected for the plot are dark blue and orange. These are complementary colours that provide a clear contrast and are generally distinguishable for people with common forms of colour vision deficiency. A darker shade of blue was chosen to make the colours easier to distinguish, particularly when the plot is viewed in greyscale. In addition to using widely different colours, I have chosen to represent the two categories using different shapes. By default, the code below would display both as dots, but using both dots and triangles makes it easier to distinguish between the two types of signs without relying only on colour.
 
-```{r}
+```{r, warning=FALSE}
 
 ggplot(df, aes(x = factor(Correct), y = answertime)) + 
   geom_boxplot() +
@@ -161,6 +164,13 @@ ggplot(df, aes(x = factor(Correct), y = answertime)) +
     colour = "type"
   ) +
   theme_minimal()
+
+ggsave(
+  "../figures/boxplot.png",
+  width = 8,
+  height = 6,
+  dpi = 300
+)
 
 ```
 
@@ -197,6 +207,12 @@ ggplot(summary_data, aes(x = type, y = Avg_Time,
     y = "Average Answer Time",
     color = "Accuracy"
   )
+ggsave(
+  "../figures/linegraph.png",
+  width = 8,
+  height = 6,
+  dpi = 300
+)
 ```
 
 
