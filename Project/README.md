@@ -17,6 +17,7 @@ Do not change the structure of the folders, as this could cause the scripts to n
 Everything is stored within a folder named Project.
 
 This folder contains three folders: data, figures, and scripts. 
+In addition to the three folders, the Project folder contains a .pdf named knitted_analysis and this README.md. 
 
 In data, the raw data files are stored together with the processed files used in the analysis.
 The raw data files are only used for preprocessing.
